@@ -1,0 +1,32 @@
+{% extends "qa_app/base.html" %}
+{% load form_filters %} {# Load the custom filters #}
+
+{% block title %}Ask a New Question{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8"> {# Wider for question content #}
+        <h2 class="mb-4">Ask a New Question</h2>
+        <form method="post">
+            {% csrf_token %}
+            
+            {% for field in form %}
+                <div class="mb-3">
+                    <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                    {{ field|add_class:"form-control" }}
+                    {% if field.help_text %}
+                        <small class="form-text text-muted">{{ field.help_text|safe }}</small>
+                    {% endif %}
+                    {% for error in field.errors %}
+                        <div class="invalid-feedback d-block">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+            
+            <button type="submit" class="btn btn-primary">Post Your Question</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

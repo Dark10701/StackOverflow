@@ -1,0 +1,14 @@
+{% extends "qa_app/base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<h1>Welcome to Overstack (Alpha)!</h1>
+<p>This is the homepage. More features coming soon!</p>
+
+{% if user.is_authenticated %}
+    <p>You are logged in as {{ user.username }}.</p>
+{% else %}
+    <p>Please <a href="{% url 'login' %}">login</a> or <a href="{% url 'register' %}">register</a>.</p>
+{% endif %}
+{% endblock %}
